@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { getAnimeById } from '../services/animeApi';
+import WatchlistButton from '../components/WatchlistButton';
 import './AnimeDetails.css';
 
 function formatDate(date) {
@@ -123,6 +124,8 @@ function AnimeDetailsContent({ id }) {
             <span>{episodes ?? 'Unknown'} episodes</span>
             <span>{status || 'Unknown status'}</span>
           </div>
+
+          <WatchlistButton anime={anime} />
 
           <div className='anime-details-dates'>
             <p>

@@ -1,0 +1,61 @@
+.watchlist-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.watchlist-header {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.watchlist-header p {
+  color: var(--color-muted);
+}
+
+.watchlist-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  min-height: 350px;
+  padding: 32px;
+  text-align: center;
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius);
+}
+
+.watchlist-empty-icon {
+  font-size: 4rem;
+  color: #8b5cf6;
+}
+
+.watchlist-empty p {
+  color: var(--color-muted);
+}
+
+.watchlist-explore-link {
+  padding: 12px 24px;
+  background: #6d28d9;
+  color: #fff;
+  border-radius: var(--radius);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.watchlist-explore-link:hover {
+  background: #7c3aed;
+}
+
+.watchlist-results {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.watchlist-count {
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
