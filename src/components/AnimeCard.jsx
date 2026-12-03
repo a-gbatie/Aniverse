@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import WatchlistButton from './WatchlistButton';
+import FavoriteButton from './FavoriteButton';
 import './AnimeCard.css';
 
 function AnimeCard({ anime }) {
@@ -19,6 +20,8 @@ function AnimeCard({ anime }) {
             No image available
           </div>
         )}
+
+        <FavoriteButton anime={anime} />
       </div>
 
       <div className='anime-card-content'>

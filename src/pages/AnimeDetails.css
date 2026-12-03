@@ -115,6 +115,14 @@
   padding: 32px 0;
 }
 
+.anime-details-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+
 .anime-details-state a {
   color: #a78bfa;
 }
