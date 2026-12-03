@@ -5,7 +5,7 @@ function NotFound() {
     <section>
       <h1>404 - Page Not Found</h1>
       <p>The page you are looking for does not exist.</p>
-      <Link to="/">Return Home</Link>
+      <Link to='/'>Return Home</Link>
     </section>
   );
 }

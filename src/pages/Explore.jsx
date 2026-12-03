@@ -73,8 +73,8 @@ function Explore() {
         );
 
   return (
-    <section className="explore">
-      <div className="explore-intro">
+    <section className='explore'>
+      <div className='explore-intro'>
         <h1>Explore Anime</h1>
         <p>Find your next obsession.</p>
       </div>
@@ -85,35 +85,35 @@ function Explore() {
         onSearch={handleSearch}
       />
 
-      <div className="explore-controls">
+      <div className='explore-controls'>
         <AnimeFilter
           selectedType={selectedType}
           onTypeChange={setSelectedType}
         />
 
         <button
-          className="explore-reset"
+          className='explore-reset'
           onClick={handleReset}
-          type="button"
+          type='button'
         >
           Reset
         </button>
       </div>
 
-      <section className="explore-results">
+      <section className='explore-results'>
         <h2>
           {submittedQuery
-            ? `Search results for "${submittedQuery}"`
+            ? `Search results for '${submittedQuery}'`
             : 'Discover Anime'}
         </h2>
 
         {loading ? (
-          <p role="status">Loading anime...</p>
+          <p role='status'>Loading anime...</p>
         ) : error ? (
-          <p role="alert">Error: {error}</p>
+          <p role='alert'>Error: {error}</p>
         ) : (
           <>
-            <p className="explore-count" role="status">
+            <p className='explore-count' role='status'>
               Showing {filteredAnime.length} of {anime.length} results
             </p>
 
