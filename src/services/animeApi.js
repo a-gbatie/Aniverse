@@ -44,7 +44,9 @@ export async function searchAnime(query) {
     'page[limit]': 20,
   });
 
-  return fetchAnime(`/anime?${params.toString()}`);
+  const data = await fetchAnime(`/anime?${params.toString()}`);
+
+  return data.map(normalizeAnime);
 }
 
 export async function getTopAnime() {

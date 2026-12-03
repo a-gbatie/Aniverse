@@ -24,7 +24,7 @@ function AnimeCard({ anime }) {
         <h3 className='anime-card-title'>{title}</h3>
 
         <p className='anime-card-score'>
-          ★ {score !== null ? `${score}%` : 'Not rated'}
+          ★ {score != null ? `${score}%` : 'Not rated'}
         </p>
 
         <div className='anime-card-meta'>
