@@ -56,3 +56,9 @@ export async function getTopAnime() {
 
   return data.map(normalizeAnime);
 }
+
+export async function getAnimeById(id) {
+  const data = await fetchAnime(`/anime/${id}`);
+  
+  return normalizeAnime(data);
+}
