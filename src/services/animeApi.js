@@ -1,6 +1,6 @@
 const BASE_URL = 'https://kitsu.io/api/edge';
 
-async function fetchAnimeData(endpoint) {
+async function fetchAnime(endpoint) {
   try {
     const res = await fetch(`${BASE_URL}${endpoint}`);
 
@@ -38,8 +38,17 @@ function normalizeAnime(anime) {
   };
 }
 
+export async function searchAnime(query) {
+  const params = new URLSearchParams({
+    'filter[text]': query,
+    'page[limit]': 20,
+  });
+
+  return fetchAnime(`/anime?${params.toString()}`);
+}
+
 export async function getTopAnime() {
-  const data = await fetchAnimeData(
+  const data = await fetchAnime(
     '/anime?sort=-averageRating&page[limit]=20'
   );
 
