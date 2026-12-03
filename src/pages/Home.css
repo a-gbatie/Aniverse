@@ -1,0 +1,28 @@
+.home {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.home-intro {
+  padding: 40px 0;
+}
+
+.home-intro h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1.2;
+}
+
+.home-intro p {
+  font-size: 1.1rem;
+}
+
+.home-section {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.home-section h2 {
+  font-size: 1.5rem;
+}

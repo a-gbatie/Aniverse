@@ -1,5 +1,7 @@
 import { useState, useEffect } from 'react';
 import { getTopAnime } from '../services/animeApi';
+import AnimeGrid from '../components/AnimeGrid';
+import './Home.css';
 
 function Home() {
   const [anime, setAnime] = useState([]);
@@ -8,6 +10,7 @@ function Home() {
 
   useEffect(() => {
     let ignore = false;
+
     async function loadAnime() {
       try {
         const data = await getTopAnime();
@@ -25,41 +28,34 @@ function Home() {
         }
       }
     }
+
     loadAnime();
+
     return () => {
       ignore = true;
     };
   }, []);
 
-  if (loading) {
-    return <p>Loading...</p>;
-  }
-
-  if (error) {
-    return <p role='alert'>Error: {error}</p>;
-  }
-
   return (
-    <section>
-      <h1>Welcome to AniVerse</h1>
-      <p>Discover your next favorite anime!!</p>
+    <section className='home'>
+      <div className='home-intro'>
+        <h1>Welcome to AniVerse</h1>
+        <p>Discover your next favorite anime.</p>
+      </div>
 
-      <h2>Top Rated Anime</h2>
+      <section className='home-section'>
+        <h2>Top Rated Anime</h2>
 
-      {anime.length === 0 ? (
-        <p>No anime found.</p>
-      ) : (
-        <ul>
-          {anime.map((item) => (
-            <li key={item.id}>
-              <h3>{item.title}</h3>
-              <p>Score: {item.score ?? 'Not rated'}</p>
-            </li>
-          ))}
-        </ul>
-      )}
+        {loading ? (
+          <p role='status'>Loading anime...</p>
+        ) : error ? (
+          <p role='alert'>Error: {error}</p>
+        ) : (
+          <AnimeGrid animeList={anime} />
+        )}
+      </section>
     </section>
-  )
+  );
 }
 
 export default Home;
