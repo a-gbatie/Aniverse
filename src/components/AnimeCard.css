@@ -85,3 +85,10 @@
   outline: 2px solid var(--color-text);
   outline-offset: 3px;
 }
+
+.anime-card-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: auto;
+}

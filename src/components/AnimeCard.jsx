@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import WatchlistButton from './WatchlistButton';
 import './AnimeCard.css';
 
 function AnimeCard({ anime }) {
@@ -35,12 +36,16 @@ function AnimeCard({ anime }) {
           </span>
         </div>
 
-        <Link
-          to={`/anime/${id}`}
-          className='anime-card-link'
-        >
-          View Details
-        </Link>
+        <div className='anime-card-actions'>
+          <Link
+            to={`/anime/${id}`}
+            className='anime-card-link'
+          >
+            View Details
+          </Link>
+
+          <WatchlistButton anime={anime} />
+        </div>
       </div>
     </article>
   );
